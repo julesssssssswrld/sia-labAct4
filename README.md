@@ -12,7 +12,7 @@ A role-based access control (RBAC) system built with Node.js/Express, MySQL, Red
 | Environment config | `.env.example`. The real `.env` is not committed (copy the example, see below) |
 | SQL script | `database.sql` |
 | API test collection | `talend-collection.json` (Talend API Tester, used in place of Postman) |
-| Pre-Lab and Reflection answers, all question sets | `Lab4-Documentation.docx` |
+| Pre-Lab and Reflection answers, checklist, required screenshots (filled lab sheet) | `SIA-Laboratory-Activity4.docx` |
 | Screenshots | `screenshots/` |
 | Extra credit | Option A, Delete Announcement (`DELETE /api/announcements/:id` + admin "Manage Announcements" card) |
 
