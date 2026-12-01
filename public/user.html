@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>User Dashboard</h1>
+            <div>
+                <button class="btn-profile" onclick="window.location.href='/profile.html'">My Profile</button>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Announcements from Admin</h2>
+            <ul id="announcementFeed"><li>No announcements yet.</li></ul>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (!token || !user || user.role !== 'user') window.location.href = '/login.html';
+
+        const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const feed = document.getElementById('announcementFeed');
+
+        // 1. AUTOMATIC CUSTOM BROADCAST FOR USERS
+        if (feed.children[0].textContent === "No announcements yet.") feed.innerHTML = '';
+
+        const welcomeBroadcast = document.createElement('li');
+        welcomeBroadcast.className = 'system-broadcast';
+        welcomeBroadcast.innerHTML = `
+            <div style="font-size: 16px; margin-bottom: 5px;"><strong>System Broadcast</strong></div>
+            Welcome to the platform, <strong>${esc(user.name)}</strong>!
+            <br><small style="color: #475569;">Your User Dashboard is now active.</small>
+        `;
+        feed.prepend(welcomeBroadcast);
+
+        // 2. LISTEN FOR ADMIN BROADCASTS
+        const socket = io();
+        socket.on('new_announcement', (data) => {
+            const li = document.createElement('li');
+            li.dataset.id = data.id;
+            li.textContent = `${data.message}`;
+            feed.prepend(li);
+        });
+
+        // Extra Credit (Option A): admin deleted an announcement -> remove it live
+        socket.on('announcement_deleted', (data) => {
+            const li = feed.querySelector(`li[data-id="${data.id}"]`);
+            if (li) li.remove();
+        });
+
+        function logout() { localStorage.clear(); window.location.href = '/login.html'; }
+    </script>
+</body>
+</html>

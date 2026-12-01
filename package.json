@@ -1,0 +1,23 @@
+{
+  "name": "sia-labact4",
+  "version": "1.0.0",
+  "description": "SIA Lab Activity 4 - Full-Stack Integration with Database, Pub/Sub, and Admin User Management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.0",
+    "redis": "^6.4.0",
+    "socket.io": "^4.8.4"
+  }
+}

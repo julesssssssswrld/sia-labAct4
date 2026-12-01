@@ -1,0 +1,620 @@
+{
+  "version": 6,
+  "entities": [
+    {
+      "entity": {
+        "type": "Project",
+        "description": "SIA Lab Activity 4 - RBAC + Redis Pub/Sub API",
+        "id": "16938ac0-3f10-42dc-8785-ca6e82cc2a01",
+        "name": "SIA Lab 4 - RBAC API"
+      },
+      "children": [
+        {
+          "entity": {
+            "type": "Request",
+            "id": "01f37643-d6bc-4691-895b-5d56402503ca",
+            "name": "01 Register Maria (user)",
+            "method": {
+              "requestBody": true,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.3",
+              "name": "POST"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": "{\n  \"name\": \"Maria\",\n  \"email\": \"maria@lab.com\",\n  \"password\": \"user123\"\n}"
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/register"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "0df8a64f-78f5-4643-850a-b8645fe10c9c",
+            "name": "02 Register Admin",
+            "method": {
+              "requestBody": true,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.3",
+              "name": "POST"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@lab.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/register"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "cbc0ab53-bb04-4017-8b8f-6e92dd389dc0",
+            "name": "03 Bonus - Register with role admin (ignored)",
+            "method": {
+              "requestBody": true,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.3",
+              "name": "POST"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": "{\n  \"name\": \"Hacker\",\n  \"email\": \"hacker@lab.com\",\n  \"password\": \"hack123\",\n  \"role\": \"admin\"\n}"
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/register"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "01ce704c-bf40-4947-b342-6f30bc5cf4c2",
+            "name": "04 Login Admin (copy token to adminToken)",
+            "method": {
+              "requestBody": true,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.3",
+              "name": "POST"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": "{\n  \"email\": \"admin@lab.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/login"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "e7ea9240-97d7-4016-8e7c-64ffd0c46e7c",
+            "name": "05 Login Maria (copy token to userToken)",
+            "method": {
+              "requestBody": true,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.3",
+              "name": "POST"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": "{\n  \"email\": \"maria@lab.com\",\n  \"password\": \"user123\"\n}"
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/login"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "25f9f24e-cb43-413c-8532-ed7f43c4d973",
+            "name": "06 Get Users - admin token (200)",
+            "method": {
+              "requestBody": false,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.1",
+              "name": "GET"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": ""
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/users"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Authorization",
+                "value": "Bearer ${\"adminToken\"}"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "b9a3f141-5ae2-4b76-89ee-ce045d521814",
+            "name": "07 Get Users - no token (401)",
+            "method": {
+              "requestBody": false,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.1",
+              "name": "GET"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": ""
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/users"
+            },
+            "headers": []
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "7e1f610e-18b6-4a08-a111-d028b63a753a",
+            "name": "08 Get Users - user token (403)",
+            "method": {
+              "requestBody": false,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.1",
+              "name": "GET"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": ""
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/users"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Authorization",
+                "value": "Bearer ${\"userToken\"}"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "d6c4f8ab-6fbc-4354-9705-838018a162b1",
+            "name": "09 Update User role (admin)",
+            "method": {
+              "requestBody": true,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.4",
+              "name": "PUT"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": "{\n  \"name\": \"Maria\",\n  \"email\": \"maria@lab.com\",\n  \"role\": \"staff\"\n}"
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/users/1"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "enabled": true,
+                "name": "Authorization",
+                "value": "Bearer ${\"adminToken\"}"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "1d442900-1bed-439a-a06c-cfdc589c37c2",
+            "name": "10 Delete User (admin, 204)",
+            "method": {
+              "requestBody": false,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.5",
+              "name": "DELETE"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": ""
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/users/1"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Authorization",
+                "value": "Bearer ${\"adminToken\"}"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "ebac9bbc-b95d-4508-a24c-85df5fd42368",
+            "name": "11 Update own profile",
+            "method": {
+              "requestBody": true,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.4",
+              "name": "PUT"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": "{\n  \"name\": \"Maria Santos\",\n  \"email\": \"maria@lab.com\"\n}"
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/profile"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "enabled": true,
+                "name": "Authorization",
+                "value": "Bearer ${\"userToken\"}"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "d326d1b9-7b4f-4801-9c91-fa800f48d03e",
+            "name": "12 Broadcast announcement (admin)",
+            "method": {
+              "requestBody": true,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.3",
+              "name": "POST"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": "{\n  \"message\": \"Server maintenance at 5 PM today.\"\n}"
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/broadcast"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "enabled": true,
+                "name": "Authorization",
+                "value": "Bearer ${\"adminToken\"}"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "02dd824b-e128-4eea-a7af-5840255269bd",
+            "name": "13 Get announcements (any logged-in user)",
+            "method": {
+              "requestBody": false,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.1",
+              "name": "GET"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": ""
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/announcements"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Authorization",
+                "value": "Bearer ${\"userToken\"}"
+              }
+            ]
+          }
+        },
+        {
+          "entity": {
+            "type": "Request",
+            "id": "2a364950-b404-4893-b987-8805eca60767",
+            "name": "14 Extra credit - Delete announcement (admin)",
+            "method": {
+              "requestBody": false,
+              "link": "http://tools.ietf.org/html/rfc7231#section-4.3.5",
+              "name": "DELETE"
+            },
+            "body": {
+              "formBody": {
+                "overrideContentType": true,
+                "encoding": "application/x-www-form-urlencoded",
+                "items": []
+              },
+              "bodyType": "Text",
+              "autoSetLength": true,
+              "textBody": ""
+            },
+            "uri": {
+              "query": {
+                "mode": "N",
+                "items": []
+              },
+              "scheme": {
+                "name": "http",
+                "version": "V11"
+              },
+              "host": "localhost:3000",
+              "path": "/api/announcements/1"
+            },
+            "headers": [
+              {
+                "enabled": true,
+                "name": "Authorization",
+                "value": "Bearer ${\"adminToken\"}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "id": "9aeb0269-41f0-451a-b455-0e83be593457",
+      "name": "Lab 4 Local",
+      "variables": {
+        "875ff3c6-85fe-4c6d-b71d-189461bcee05": {
+          "name": "adminToken",
+          "value": "",
+          "enabled": true,
+          "createdAt": 1796140977458,
+          "private": false
+        },
+        "f152a70c-db77-456c-99d5-a56fb778d7c0": {
+          "name": "userToken",
+          "value": "",
+          "enabled": true,
+          "createdAt": 1796140977458,
+          "private": false
+        }
+      }
+    }
+  ]
+}
